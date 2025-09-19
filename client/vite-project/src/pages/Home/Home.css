@@ -1,0 +1,19 @@
+.home-container {
+  min-height: 100vh; /* đảm bảo trang ít nhất cao bằng màn hình */
+  padding-bottom: 40px;
+  background-color: #f8f9fa; /* màu nền nhẹ */
+}
+
+.carousel img {
+  max-height: 500px;
+  object-fit: cover;
+}
+
+.why-choose-us .card {
+  transition: transform 0.3s;
+}
+
+.why-choose-us .card:hover {
+  transform: translateY(-10px); /* hiệu ứng hover nâng card */
+}
+
