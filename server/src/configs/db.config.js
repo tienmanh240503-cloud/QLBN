@@ -16,9 +16,9 @@ export const DB_CONFID = {
     },
     mysql_connect: {
         host: "localhost",
-        port: 3307,
-        user: "manh",
-        password: "Manh0385@",
+        port: 3306,
+        user: "hoainam",
+        password: "hoainam",
         database: "hethongquanlybenhvien"
     },
     table:{
