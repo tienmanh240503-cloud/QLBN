@@ -2,7 +2,7 @@ import React from "react";
 
 function Footer() {
   return (
-    <footer className="bg-dark text-light pt-5 pb-3 mt-5">
+    <footer className="text-light pt-5 pb-3 mt-5">
       <div className="container">
         <div className="row">
           {/* Giới thiệu */}
