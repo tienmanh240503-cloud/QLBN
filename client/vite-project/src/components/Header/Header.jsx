@@ -33,7 +33,7 @@ const Header = () => {
 
           {/* Buttons bên phải */}
           <div className="d-flex gap-2">
-            <button className="btn btn-outline-info">📅 Đặt lịch khám</button>
+            {/* <button className="btn btn-outline-info">📅 Đặt lịch khám</button> */}
             <button className="btn btn-info text-white">👤 Đăng Ký</button>
             <button className="btn btn-info text-white" onClick={handleLoginClick}>👤 Đăng nhập</button>
           </div>
@@ -49,6 +49,9 @@ const Header = () => {
                 <Link className="nav-link text-white fw-bold" to="/">Trang chủ</Link>
               </li>
               <li className="nav-item">
+                <Link className="nav-link text-white fw-bold" to="/about">Giới thiệu</Link>
+              </li>
+              <li className="nav-item">
                 <Link className="nav-link text-white fw-bold" to="/news">Tin tức</Link>
               </li>
               <li className="nav-item">
@@ -58,8 +61,15 @@ const Header = () => {
                 <Link className="nav-link text-white fw-bold" to="/doctors">Bác sĩ</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link text-white fw-bold" to="/about">Về bệnh viện</Link>
+                <Link className="nav-link text-white fw-bold" to="/nutritionist">Chuyên gia dinh dưỡng</Link>
               </li>
+              <li className="nav-item">
+                <Link className="nav-link text-white fw-bold" to="">Đặt lịch tư vấn</Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link text-white fw-bold" to="">Đặt lịch khám</Link>
+              </li>
+
             </ul>
           </div>
         </div>

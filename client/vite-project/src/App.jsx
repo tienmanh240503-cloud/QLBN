@@ -6,6 +6,9 @@ import News from "./pages/News/News";
 import About from "./pages/About/About";
 import Layout from "./layouts";
 import Login from "./pages/Login/LoginRegister";
+import Specialties from "./pages/Specialties/Specialties";
+import Doctors from "./pages/Doctors/Doctors";
+import Nutritionist from "./pages/Nutritionist/Nutritionist";
 // import Register from "./Pages/Register/Register";
 
 function App() {
@@ -17,19 +20,35 @@ function App() {
           <Route index element={<Home />} />
           {/* Hoặc có thể dùng: <Route path="/" element={<Home />} /> */}
         </Route>
+
         <Route>
           <Route path="/login" element={<Login />} />
           {/* <Route path="/register" element={<Register />} /> */}
         </Route>
+
         <Route path="/news" element={<Layout />}>
           {/* Trang mặc định */}
           <Route index element={<News />} />
-          {/* Hoặc có thể dùng: <Route path="/" element={<Home />} /> */}
         </Route>
+
         <Route path="/about" element={<Layout />}>
           {/* Trang mặc định */}
           <Route index element={<About />} />
-          {/* Hoặc có thể dùng: <Route path="/" element={<Home />} /> */}
+        </Route>
+
+        <Route path="/specialties" element={<Layout />}>
+          {/* Trang mặc định */}
+          <Route index element={<Specialties />} />
+        </Route>
+
+        <Route path="/doctors" element={<Layout />}>
+          {/* Trang mặc định */}
+          <Route index element={<Doctors />} />
+        </Route>
+
+        <Route path="/nutritionist" element={<Layout />}>
+          {/* Trang mặc định */}
+          <Route index element={<Nutritionist />} />
         </Route>
       </Routes>
     </Router>
