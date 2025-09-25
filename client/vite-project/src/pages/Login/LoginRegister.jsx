@@ -28,6 +28,8 @@ const LoginRegister = () => {
   });
 
   const [showPassword, setShowPassword] = useState(false);
+  const [showRegisterPassword, setShowRegisterPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // Handle input change
   const handleLoginChange = (e) => {
@@ -146,15 +148,18 @@ const LoginRegister = () => {
             </div>
 
             <div className={styles["input-box"]}>
-              <input
-                type="text"
+              <select
                 name="gioi_tinh"
-                placeholder="Giới tính"
                 value={registerData.gioi_tinh}
                 onChange={handleRegisterChange}
                 required
-              />
+              >
+                <option value="">Chọn giới tính</option>
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+              </select>
             </div>
+
 
             <div className={styles["input-box"]}>
               <input

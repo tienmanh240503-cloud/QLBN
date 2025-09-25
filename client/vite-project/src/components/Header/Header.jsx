@@ -1,12 +1,18 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { useNavigate } from "react-router-dom";
+import BookingModal from "./BookingModal"; // import modal đặt lịch khám
+import NutritionBookingModal from "./NutritionBookingModal"; // import modal tư vấn dinh dưỡng
+
 const Header = () => {
   const navigate = useNavigate();
+  const [showModal, setShowModal] = useState(false);
+  const [showNutritionModal, setShowNutritionModal] = useState(false);
+
   const handleLoginClick = () => {
     navigate("/login");
   };
+
   return (
     <header>
       {/* Top bar */}
@@ -17,7 +23,12 @@ const Header = () => {
             <Link
               to="/"
               className="btn btn-info fw-bold text-white"
-              style={{ height: "40px", display: "flex", alignItems: "center", justifyContent: "center" }}
+              style={{
+                height: "40px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
             >
               LOGO
             </Link>
@@ -33,9 +44,10 @@ const Header = () => {
 
           {/* Buttons bên phải */}
           <div className="d-flex gap-2">
-            {/* <button className="btn btn-outline-info">📅 Đặt lịch khám</button> */}
             <button className="btn btn-info text-white">👤 Đăng Ký</button>
-            <button className="btn btn-info text-white" onClick={handleLoginClick}>👤 Đăng nhập</button>
+            <button className="btn btn-info text-white" onClick={handleLoginClick}>
+              👤 Đăng nhập
+            </button>
           </div>
         </div>
       </div>
@@ -46,34 +58,66 @@ const Header = () => {
           <div className="collapse navbar-collapse show">
             <ul className="navbar-nav mx-auto mb-2 mb-lg-0">
               <li className="nav-item">
-                <Link className="nav-link text-white fw-bold" to="/">Trang chủ</Link>
+                <Link className="nav-link text-white fw-bold" to="/">
+                  Trang chủ
+                </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link text-white fw-bold" to="/about">Giới thiệu</Link>
+                <Link className="nav-link text-white fw-bold" to="/about">
+                  Giới thiệu
+                </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link text-white fw-bold" to="/news">Tin tức</Link>
+                <Link className="nav-link text-white fw-bold" to="/news">
+                  Tin tức
+                </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link text-white fw-bold" to="/specialties">Chuyên khoa</Link>
+                <Link className="nav-link text-white fw-bold" to="/specialties">
+                  Chuyên khoa
+                </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link text-white fw-bold" to="/doctors">Bác sĩ</Link>
+                <Link className="nav-link text-white fw-bold" to="/doctors">
+                  Bác sĩ
+                </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link text-white fw-bold" to="/nutritionist">Chuyên gia dinh dưỡng</Link>
+                <Link className="nav-link text-white fw-bold" to="/nutritionist">
+                  Chuyên gia dinh dưỡng
+                </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link text-white fw-bold" to="">Đặt lịch tư vấn</Link>
+                <span
+                  className="nav-link text-white fw-bold"
+                  style={{ cursor: "pointer" }}
+                  onClick={() => setShowNutritionModal(true)}
+                >
+                  Đặt lịch tư vấn dinh dưỡng
+                </span>
               </li>
               <li className="nav-item">
-                <Link className="nav-link text-white fw-bold" to="">Đặt lịch khám</Link>
+                <span
+                  className="nav-link text-white fw-bold"
+                  style={{ cursor: "pointer" }}
+                  onClick={() => setShowModal(true)}
+                >
+                  Đặt lịch khám
+                </span>
               </li>
-
             </ul>
           </div>
         </div>
       </nav>
+
+      {/* Modal đặt lịch khám */}
+      <BookingModal show={showModal} onClose={() => setShowModal(false)} />
+
+      {/* Modal đặt lịch tư vấn dinh dưỡng */}
+      <NutritionBookingModal
+        show={showNutritionModal}
+        onClose={() => setShowNutritionModal(false)}
+      />
     </header>
   );
 };
