@@ -9,6 +9,7 @@ import Login from "./pages/Login/LoginRegister";
 import Specialties from "./pages/Specialties/Specialties";
 import Doctors from "./pages/Doctors/Doctors";
 import Nutritionist from "./pages/Nutritionist/Nutritionist";
+import UpdateProfile from "./pages/UpdateProfile/UpdateProfile";
 // import Register from "./Pages/Register/Register";
 
 function App() {
@@ -27,28 +28,27 @@ function App() {
         </Route>
 
         <Route path="/news" element={<Layout />}>
-          {/* Trang mặc định */}
           <Route index element={<News />} />
         </Route>
 
         <Route path="/about" element={<Layout />}>
-          {/* Trang mặc định */}
           <Route index element={<About />} />
         </Route>
 
         <Route path="/specialties" element={<Layout />}>
-          {/* Trang mặc định */}
           <Route index element={<Specialties />} />
         </Route>
 
         <Route path="/doctors" element={<Layout />}>
-          {/* Trang mặc định */}
           <Route index element={<Doctors />} />
         </Route>
 
         <Route path="/nutritionist" element={<Layout />}>
-          {/* Trang mặc định */}
           <Route index element={<Nutritionist />} />
+        </Route>
+
+        <Route path="/updateprofile" element={<Layout />}>
+          <Route index element={<UpdateProfile />} />
         </Route>
       </Routes>
     </Router>

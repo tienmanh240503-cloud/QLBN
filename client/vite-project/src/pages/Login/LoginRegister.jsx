@@ -5,6 +5,7 @@ import styles from "./LoginRegister.module.css";
 import { FaUser, FaEye, FaEyeSlash, FaPhone } from "react-icons/fa";
 import { IoMailSharp } from "react-icons/io5";
 import { BsCalendarDateFill } from "react-icons/bs";
+import { PiGenderIntersexBold } from "react-icons/pi";
 import apiAuth from '../../api/auth/index';
 const LoginRegister = () => {
   const navigate = useNavigate();
@@ -158,6 +159,7 @@ const LoginRegister = () => {
                 <option value="Nam">Nam</option>
                 <option value="Nữ">Nữ</option>
               </select>
+              <PiGenderIntersexBold className={styles.icon}/>
             </div>
 
 
